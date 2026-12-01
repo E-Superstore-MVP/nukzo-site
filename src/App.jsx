@@ -115,14 +115,14 @@ const Apple = ({ size = 22 }) => (
 
 /* --------------------------------------------------------------- brand mark */
 
-const Mark = ({ size = 40, radius = 0.28 }) => (
-  <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
-    <rect width="64" height="64" rx={64 * radius} fill="#2C2967" />
-    <path
-      d="M42.5 22.4c-2-3-5.4-4.9-9.4-4.9-6.3 0-10.8 4.3-10.8 10 0 5.1 3.6 8 9.3 9.3l3 .7c3.4.8 4.6 1.8 4.6 3.5 0 2-2 3.4-5 3.4-3.4 0-6-1.6-7.6-4.3l-5.4 4.1c2.4 4 6.8 6.4 12.8 6.4 6.9 0 11.6-4.1 11.6-10.2 0-5.1-3.2-8.1-9.6-9.6l-3-.7c-3.2-.7-4.3-1.7-4.3-3.3 0-1.8 1.8-3.1 4.6-3.1 2.9 0 5 1.2 6.4 3.4l5.4-3.7Z"
-      fill="#FFC443"
-    />
-  </svg>
+/**
+ * The Nukzo pin, cut from the same artwork the apps and launcher icons use.
+ * `tone="light"` swaps in the white silhouette for the dark footer.
+ */
+const Mark = ({ size = 40, tone = "ink" }) => (
+  <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
+    <img src={tone === "light" ? "/nukzo-mark-light.png" : "/nukzo-mark.png"} alt="" />
+  </span>
 );
 
 /* ------------------------------------------------------------- phone mockups */
@@ -131,7 +131,7 @@ function CustomerPhone() {
   return (
     <div className="phone phone--customer" aria-hidden="true">
       <div className="phone__top">
-        <Mark size={22} radius={0.3} />
+        <Mark size={22} />
         <div>
           <strong>Nukzo</strong>
           <span>Local shops, ready when you are.</span>
@@ -772,7 +772,7 @@ export default function App() {
       <footer className="footer">
         <div className="wrap footer__grid">
           <div className="footer__brand">
-            <Mark size={36} />
+            <Mark size={36} tone="light" />
             <div>
               <strong>Nukzo</strong>
               <span>{site.tagline}</span>

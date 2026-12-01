@@ -103,6 +103,21 @@ code {
   gap: 28px;
 }
 
+/* The pin mark keeps its own aspect ratio inside a square slot, so every
+   placement (nav, footer, app cards, phone mock) lines up on the same box. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mark img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
 .nav__brand {
   display: flex;
   align-items: center;
