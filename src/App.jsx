@@ -715,10 +715,12 @@ export default function App() {
                     <Mail size={18} />
                     <a href={mailto}>{contact.email}</a>
                   </li>
-                  <li>
-                    <Phone size={18} />
-                    <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
-                  </li>
+                  {contact.phones.map((item) => (
+                    <li key={item.href}>
+                      <Phone size={18} />
+                      <a href={`tel:${item.href}`}>{item.label}</a>
+                    </li>
+                  ))}
                   <li>
                     <Clock size={18} />
                     <span>{contact.hours}</span>
@@ -796,7 +798,11 @@ export default function App() {
           <div className="footer__col">
             <h4>Contact</h4>
             <a href={mailto}>{contact.email}</a>
-            <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
+            {contact.phones.map((item) => (
+              <a key={item.href} href={`tel:${item.href}`}>
+                {item.label}
+              </a>
+            ))}
             <a href={reportMailto}>Report a problem</a>
           </div>
         </div>

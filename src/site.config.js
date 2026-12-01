@@ -2,7 +2,7 @@
  * Everything on the page that depends on real-world details lives here, so the copy can be
  * updated without touching layout code.
  *
- * Replace the placeholder email/phone and confirm the Play Store URLs before publishing.
+ * Confirm the Play Store URLs before publishing.
  */
 
 export const site = {
@@ -10,9 +10,11 @@ export const site = {
   tagline: "Local shops, ready when you are.",
 
   contact: {
-    email: "support@nukzo.app",
-    phone: "+91 90000 00000",
-    phoneHref: "+919000000000",
+    email: "getnukzo.in@gmail.com",
+    phones: [
+      { label: "+91 79904 70462", href: "+917990470462" },
+      { label: "+91 79905 58210", href: "+917990558210" },
+    ],
     hours: "Monday to Saturday, 10:00 – 19:00 IST",
     replyTime: "We reply within one working day.",
   },
