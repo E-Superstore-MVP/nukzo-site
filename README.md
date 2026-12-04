@@ -14,7 +14,8 @@ npm run dev      # http://127.0.0.1:5174
 ```
 
 `npm run build` writes a static bundle to `dist/` and copies `index.html` onto each legal path
-so GitHub Pages can serve those URLs directly.
+so GitHub Pages can serve those URLs directly. Unknown paths, including `/shop/<id>`, are served
+from `404.html` so the page can still read the address.
 
 ## Legal and about pages
 
@@ -41,6 +42,31 @@ page for every other path.
 Because of that, a static host must fall back to `index.html` for unknown paths, otherwise a direct
 visit to `/customer/privacy` returns 404. Vite's dev server already does this; on a plain file server
 add a rewrite (or copy `index.html` into each path's directory after a build).
+
+## Shared shop links (`/shop/<id>`)
+
+A shop link such as `https://nukzo.in/shop/<id>` is an **Android App Link**: once
+`/.well-known/assetlinks.json` is served from that domain and lists the app's signing certificate,
+Android opens the Nukzo customer app directly and this site is never fetched. When the app is not
+installed, the link loads [`src/ShopLinkPage.jsx`](src/ShopLinkPage.jsx), which offers "Open in
+Nukzo" and the Play Store listing.
+
+- `public/.well-known/assetlinks.json` is copied to `dist/` by `npm run build`, so the site has to be
+  what `nukzo.in` serves at the root (not the API gateway). It is `application/json`, no auth, no
+  redirect.
+- It contains the **debug** signing certificate of this machine. Every build that installs the app
+  needs its own SHA-256 in that list — in particular the **Play App Signing** certificate, which is
+  what Play-installed copies use (Play Console → *Test and release* → *Setup* → *App integrity* →
+  *App signing key certificate* → SHA-256). A release build signed with your own upload keystore
+  needs that certificate added too.
+- `www.nukzo.in` is in the app's link filter as well. Serve the same file there (or drop the `www`
+  hosts from the manifest and the iOS entitlement) so the `www` links are not half-configured.
+
+No Firebase is involved: App Links and iOS Universal Links are free parts of the two operating
+systems. Firebase Dynamic Links — the older way to do this — is deprecated and stops serving links on
+25 August 2025, so it is not used here.
+
+Verification, testing and the iOS side are documented in the app repository as `docs/DEEP_LINKS.md`.
 
 ## Edit the real-world details first
 

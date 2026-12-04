@@ -38,7 +38,9 @@ export default function LegalPage({ doc }) {
 
   useEffect(() => {
     document.title = `${doc.title} — Nukzo`;
-    window.scrollTo(0, 0);
+    // A deep link such as /customer/privacy#retention must keep that section in view; only a
+    // plain page open starts at the top.
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [doc.title]);
 
   return (

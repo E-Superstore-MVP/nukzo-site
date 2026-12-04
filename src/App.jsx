@@ -1,6 +1,9 @@
+import { useEffect } from "react";
 import { site } from "./site.config.js";
+import ShopLinkPage from "./ShopLinkPage.jsx";
 import LegalPage from "./legal/LegalPage.jsx";
 import { legalDocFor } from "./legal/legalContent.js";
+import { scrollToHash, scrollToHashWhenReady } from "./scrollToHash.js";
 
 /**
  * The site is one page plus two legal documents, so instead of a router we read
@@ -9,6 +12,13 @@ import { legalDocFor } from "./legal/legalContent.js";
  */
 const pathname = () =>
   (window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/");
+
+/**
+ * The shop id in `/shop/<id>`, or null. Shared shop links land on this page when the app is not
+ * installed; with Android App Links working the operating system opens the app before the page loads.
+ */
+const shopId = () =>
+  /^\/shop\/([a-z0-9_-]+)$/i.exec(window.location.pathname.replace(/\/+$/, ""))?.[1] ?? null;
 
 /* ------------------------------------------------------------------ icons */
 
@@ -258,9 +268,21 @@ function SellerPhone() {
 /* ------------------------------------------------------------------ page */
 
 export default function App() {
+  // `/#contact` and the other section links are resolved by the browser before React renders
+  // them, so land on the section ourselves — on first load and after any in-page jump.
+  useEffect(() => {
+    scrollToHashWhenReady();
+    const onHashChange = () => scrollToHash({ smooth: true });
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   const legalPage = legalDocFor(pathname());
 
   if (legalPage) return <LegalPage doc={legalPage} />;
+
+  const shopLinkId = shopId();
+  if (shopLinkId) return <ShopLinkPage shopId={shopLinkId} />;
 
   const { contact, playStore, appStore } = site;
   const mailto = `mailto:${contact.email}`;

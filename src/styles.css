@@ -26,6 +26,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* The nav is sticky (58px tall), so an anchored section has to stop below it or its heading
+     ends up hidden underneath. */
+  scroll-padding-top: 84px;
 }
 
 body {

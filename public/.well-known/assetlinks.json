@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nukzo.customer",
+      "sha256_cert_fingerprints": [
+        "9E:30:93:F5:A9:77:9B:91:0C:40:7F:1F:6E:29:14:03:1B:67:64:91:52:20:CF:22:39:F4:06:06:03:11:74:0E"
+      ]
+    }
+  }
+]
