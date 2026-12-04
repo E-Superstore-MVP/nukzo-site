@@ -1,4 +1,14 @@
 import { site } from "./site.config.js";
+import LegalPage from "./legal/LegalPage.jsx";
+import { legalDocFor } from "./legal/legalContent.js";
+
+/**
+ * The site is one page plus two legal documents, so instead of a router we read
+ * the path once: `/privacy` and `/terms` render `LegalPage`, anything else the
+ * landing page. A static host must serve `index.html` for unknown paths.
+ */
+const pathname = () =>
+  (window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/");
 
 /* ------------------------------------------------------------------ icons */
 
@@ -116,7 +126,8 @@ const Apple = ({ size = 22 }) => (
 /* --------------------------------------------------------------- brand mark */
 
 /**
- * The Nukzo pin, cut from the same artwork the apps and launcher icons use.
+ * The Nukzo pin, cut from the same artwork the apps and launcher icons use
+ * (`shared/src/commonMain/composeResources/drawable/nukzo_mark.png`).
  * `tone="light"` swaps in the white silhouette for the dark footer.
  */
 const Mark = ({ size = 40, tone = "ink" }) => (
@@ -247,10 +258,17 @@ function SellerPhone() {
 /* ------------------------------------------------------------------ page */
 
 export default function App() {
+  const legalPage = legalDocFor(pathname());
+
+  if (legalPage) return <LegalPage doc={legalPage} />;
+
   const { contact, playStore, appStore } = site;
   const mailto = `mailto:${contact.email}`;
   const reportMailto = `mailto:${contact.email}?subject=${encodeURIComponent(
     "Nukzo — reporting a problem"
+  )}`;
+  const iphoneMailto = `mailto:${contact.email}?subject=${encodeURIComponent(
+    "Nukzo — tell me when the iPhone app is out"
   )}`;
 
   return (
@@ -290,8 +308,8 @@ export default function App() {
               </h1>
               <p className="lede">
                 Nukzo is a neighbourhood marketplace. Find a shop near you, pre-book what you need,
-                pay a small advance, then collect it at the counter with a pickup code — no
-                delivery wait, no standing in a queue.
+                then pay and collect at the counter with a pickup code — no delivery wait, no
+                standing in a queue.
               </p>
               <div className="hero__actions">
                 <a className="store-btn" href={playStore.customer} target="_blank" rel="noreferrer">
@@ -367,10 +385,11 @@ export default function App() {
                 <span className="card__icon">
                   <Bag size={22} />
                 </span>
-                <h3>Pre-book, not pre-pay</h3>
+                <h3>Pre-book, pay at the counter</h3>
                 <p>
-                  Reserve items from one or several shops in a single cart. You pay the balance at
-                  the counter when you collect, so what you see is what you pay.
+                  Reserve items from one or several shops in a single cart. Nothing is charged
+                  online; you settle with the shop when you collect, so what you see is what you
+                  pay.
                 </p>
               </article>
               <article className="card">
@@ -422,7 +441,7 @@ export default function App() {
                   <h3>Show your pickup code and go</h3>
                   <p>
                     You get a booking reference and a six-digit pickup code. The shop verifies it,
-                    you pay the balance at the counter, and the booking is complete.
+                    you pay at the counter, and the booking is complete.
                   </p>
                 </div>
               </li>
@@ -434,11 +453,11 @@ export default function App() {
                   <Rupee size={22} />
                 </span>
                 <div>
-                  <h3>The 10% advance, explained</h3>
+                  <h3>Pay at the counter</h3>
                   <p>
-                    Orders above ₹2,000 ask for a 10% advance online so shops can hold high-value
-                    stock with confidence. The advance is deducted from your total; everything else
-                    is paid at pickup. Smaller orders need no advance at all.
+                    Nukzo does not take payment in the app. You settle with the shop when you
+                    collect, so the app never needs your card, UPI or bank details — and a
+                    pre-booking costs nothing to make.
                   </p>
                 </div>
               </div>
@@ -488,7 +507,7 @@ export default function App() {
                 <ul className="ticks">
                   <li>Home feed, aisles, nearby shops and search</li>
                   <li>Product pages with live stock and shop details</li>
-                  <li>Multi-shop cart, pickup slots and advance payment</li>
+                  <li>Multi-shop cart, pickup slots and pickup codes</li>
                   <li>Bookings, pickup codes, cancellations and notifications</li>
                   <li>Saved addresses, profile and three languages</li>
                 </ul>
@@ -630,70 +649,16 @@ export default function App() {
                   <span className="tag tag--soon">{appStore.badgeMessage}</span>
                 </div>
                 <div className="soon-body">
-                  <h4>We're working on it — properly.</h4>
+                  <h4>Same Nukzo, in your pocket on iPhone.</h4>
                   <p>
-                    The iPhone app is in the works. It isn't a rushed port either: it runs the same
-                    screens, the same bookings and the same pickup codes as Android, and we're
-                    polishing it for Apple's review before we hand it to you.
-                  </p>
-                  <p>
-                    We'd rather ship it once, working, than early. Want a note the day it goes live?
-                    Write to us and we'll tell you first.
+                    Same shops, same bookings, same pickup codes — just built properly for Apple's
+                    review. We'd rather ship it once, working, than early.
                   </p>
                 </div>
-                <a className="text-link" href={mailto}>
-                  <Mail size={17} /> Tell me when the iPhone app is out
+                <a className="text-link" href={iphoneMailto}>
+                  <Mail size={17} /> {contact.email} — get told the day it's out
                 </a>
               </article>
-            </div>
-          </div>
-        </section>
-
-        {/* ----------------------------------------------------------- faq */}
-        <section className="section section--tint">
-          <div className="wrap wrap--narrow">
-            <div className="section__head">
-              <p className="eyebrow">Good to know</p>
-              <h2>Questions people ask first.</h2>
-            </div>
-
-            <div className="faq">
-              <details>
-                <summary>Is Nukzo a delivery app?</summary>
-                <p>
-                  No. Nukzo is pickup-only. You reserve items online and collect them from the shop
-                  counter, which keeps prices local and collection quick.
-                </p>
-              </details>
-              <details>
-                <summary>Do I pay the full amount online?</summary>
-                <p>
-                  Only orders above ₹2,000 need a 10% advance to hold stock. Everything else — and
-                  the remaining balance of any order — is paid at pickup.
-                </p>
-              </details>
-              <details>
-                <summary>How do I sign in?</summary>
-                <p>
-                  With your mobile number and a one-time code sent by SMS. There is no password to
-                  remember. Customers can also browse as a guest before signing in.
-                </p>
-              </details>
-              <details>
-                <summary>What if a shop can't fulfil my booking?</summary>
-                <p>
-                  The shop can reject or cancel a booking before pickup. You are notified in the app,
-                  the booking shows as cancelled, and any advance paid is returned.
-                </p>
-              </details>
-              <details>
-                <summary>How do I list my shop?</summary>
-                <p>
-                  Install Nukzo Seller, sign in with your mobile number, and complete the four-step
-                  onboarding: shop details, map-pinned address, contact and business hours. You can
-                  add products straight after.
-                </p>
-              </details>
             </div>
           </div>
         </section>
@@ -715,10 +680,10 @@ export default function App() {
                     <Mail size={18} />
                     <a href={mailto}>{contact.email}</a>
                   </li>
-                  {contact.phones.map((item) => (
-                    <li key={item.href}>
+                  {contact.phones.map((phone) => (
+                    <li key={phone.href}>
                       <Phone size={18} />
-                      <a href={`tel:${item.href}`}>{item.label}</a>
+                      <a href={`tel:${phone.href}`}>{phone.display}</a>
                     </li>
                   ))}
                   <li>
@@ -746,7 +711,7 @@ export default function App() {
                   </div>
                   <div>
                     <dt>Payment query</dt>
-                    <dd>Mention the amount and whether it was the advance or the counter payment.</dd>
+                    <dd>Mention the amount, the shop, and the date you collected.</dd>
                   </div>
                   <div>
                     <dt>Shop owner</dt>
@@ -796,11 +761,20 @@ export default function App() {
             <a href="#download">App Store status</a>
           </div>
           <div className="footer__col">
+            <h4>Legal</h4>
+            <a href="/customer/about">About Nukzo</a>
+            <a href="/customer/privacy">Customer privacy</a>
+            <a href="/customer/terms">Customer terms</a>
+            <a href="/seller/about">About Nukzo Seller</a>
+            <a href="/seller/privacy">Shop privacy</a>
+            <a href="/seller/terms">Shop terms</a>
+          </div>
+          <div className="footer__col">
             <h4>Contact</h4>
             <a href={mailto}>{contact.email}</a>
-            {contact.phones.map((item) => (
-              <a key={item.href} href={`tel:${item.href}`}>
-                {item.label}
+            {contact.phones.map((phone) => (
+              <a key={phone.href} href={`tel:${phone.href}`}>
+                {phone.display}
               </a>
             ))}
             <a href={reportMailto}>Report a problem</a>

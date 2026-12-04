@@ -2,7 +2,7 @@
  * Everything on the page that depends on real-world details lives here, so the copy can be
  * updated without touching layout code.
  *
- * Confirm the Play Store URLs before publishing.
+ * Keep this in step with the support inbox and number the apps point at.
  */
 
 export const site = {
@@ -11,9 +11,10 @@ export const site = {
 
   contact: {
     email: "getnukzo.in@gmail.com",
+    /** Every support number, in the order it should be listed. */
     phones: [
-      { label: "+91 79904 70462", href: "+917990470462" },
-      { label: "+91 79905 58210", href: "+917990558210" },
+      { display: "+91 79904 70462", href: "+917990470462" },
+      { display: "+91 79905 58210", href: "+917990558210" },
     ],
     hours: "Monday to Saturday, 10:00 – 19:00 IST",
     replyTime: "We reply within one working day.",
